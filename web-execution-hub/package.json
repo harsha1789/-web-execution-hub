@@ -1,0 +1,15 @@
+{
+  "name": "web-execution-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One localhost dashboard to run every web automation project (Playwright) from tabs, driven by each repo's dashboard.config.json.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node start.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "branding": {
+    "title": "Quality Command Center",
+    "subtitle": "Automation execution status across every module",
+    "organisation": "QA Engineering"
+  },
+  "host": "127.0.0.1",
+  "port": 4600,
+  "refreshSeconds": 30,
+  "historyPerModule": 20,
+  "thresholds": {
+    "healthy": 95,
+    "atRisk": 80,
+    "staleDays": 7
+  },
+  "embedProxies": [
+    {
+      "port": 4601,
+      "target": "http://localhost:4500",
+      "hideSelectors": [
+        "header.top",
+        "nav.tabs"
+      ],
+      "css": "body{background:transparent}"
+    }
+  ],
+  "modules": [
+    {
+      "id": "web-suite",
+      "name": "Web suite",
+      "category": "Web",
+      "consoleUrl": "http://localhost:4500/#web-suite",
+      "sources": [
+        {
+          "type": "hub",
+          "historyFile": "../../web-execution-hub/data/history.json",
+          "hubUrl": "http://localhost:4500",
+          "projectId": "web-suite"
+        },
+        {
+          "type": "playwright-json",
+          "root": "/path/to/your-playwright-project",
+          "pattern": "reports/results*.json"
+        }
+      ],
+      "consoleStartHint": "cd web-execution-hub && npm start"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Your own settings: copy the .example.json files instead
+/web-execution-hub/hub.config.json
+/qa-command-center/config/command-center.json
+
+# Test results: can contain test logins and client screenshots, never commit
+/web-execution-hub/data/*
+!/web-execution-hub/data/.gitkeep
+
+# Local notes and old copies
+/web-execution-hub/RESTART_GUIDE.md
+*.bak
+
+# Secrets
+.env
+.env.*
+
+# OS / tooling
+node_modules/
+.DS_Store

@@ -1,0 +1,35 @@
+{
+  "projectName": "My Playwright project",
+  "framework": "playwright",
+  "inputs": [
+    {
+      "id": "env",
+      "label": "Environment",
+      "type": "select",
+      "options": [
+        { "value": "qa", "label": "QA" },
+        { "value": "staging", "label": "Staging" }
+      ],
+      "default": "qa"
+    }
+  ],
+  "discovery": {
+    "lookupPath": "tests",
+    "grouping": "file",
+    "filePattern": "**/*.spec.ts"
+  },
+  "execution": {
+    "command": "npx playwright test",
+    "scriptPathPattern": "tests/{script}.spec.ts",
+    "args": ["{scriptPaths}", "--reporter=list,json,html"],
+    "env": {
+      "ENV": "{env}",
+      "PLAYWRIGHT_JSON_OUTPUT_NAME": "reports/results-{runId}.json"
+    }
+  },
+  "reporting": {
+    "parser": "playwright-json",
+    "resultsFile": "reports/results-{runId}.json",
+    "htmlReportDir": "playwright-report"
+  }
+}
